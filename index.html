@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f1eb">
+    <meta name="description" content="An early classic car valuation prototype with an interactive estimate and illustrative market dashboard.">
+    <title>VintageVault — Classic Car Valuations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VintageVault home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VINTAGE<span class="brand-light">VAULT</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#valuation">Valuation</a>
+        <a href="#market">Market pulse</a>
+        <a href="#about">About the model</a>
+      </nav>
+      <span class="prototype-tag"><span></span> PROTOTYPE</span>
+    </header>
+
+    <main>
+      <section class="intro" id="valuation">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> THE CLASSIC CAR MARKET, DECODED</p>
+          <h1>Some cars are<br>worth <em>more</em> than numbers.</h1>
+          <p class="intro-text">Get a considered starting point for your next classic. Adjust the details and see what moves the needle.</p>
+        </div>
+        <div class="intro-note">
+          <span class="note-index">01 / 03</span>
+          <p>ESTIMATES FOR THE<br>EXTRAORDINARY.</p>
+          <span class="note-line"></span>
+        </div>
+      </section>
+
+      <section class="valuation-layout" aria-label="Vehicle valuation">
+        <form class="vehicle-form" id="valuation-form">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR VEHICLE</p>
+              <h2>Tell us what you have.</h2>
+            </div>
+            <span class="step-number">01</span>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Marque</span>
+              <select id="make" name="make">
+                <option value="mercedes">Mercedes-Benz</option>
+                <option value="porsche">Porsche</option>
+                <option value="bmw">BMW</option>
+                <option value="jaguar">Jaguar</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Model</span>
+              <select id="model" name="model"></select>
+            </label>
+            <label class="field">
+              <span>Year</span>
+              <input id="year" name="year" type="number" min="1950" max="2006" value="1990" inputmode="numeric" required>
+            </label>
+            <label class="field">
+              <span>Mileage <small>(miles)</small></span>
+              <input id="mileage" name="mileage" type="number" min="0" max="300000" step="1000" value="68000" inputmode="numeric" required>
+            </label>
+            <label class="field">
+              <span>Condition</span>
+              <select id="condition" name="condition">
+                <option value="concours">Concours</option>
+                <option value="excellent" selected>Excellent</option>
+                <option value="good">Good</option>
+                <option value="driver">Driver quality</option>
+                <option value="project">Project</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Transmission</span>
+              <select id="transmission" name="transmission">
+                <option value="manual">Manual</option>
+                <option value="automatic">Automatic</option>
+              </select>
+            </label>
+            <label class="field field-wide">
+              <span>Matching numbers &amp; original specification</span>
+              <select id="originality" name="originality">
+                <option value="original">Largely original / matching numbers</option>
+                <option value="restored">Professionally restored</option>
+                <option value="modified">Modified or non-matching</option>
+              </select>
+            </label>
+          </div>
+          <button class="estimate-button" type="submit">
+            <span>REFRESH VALUATION</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="form-footnote">A directional estimate, not a formal appraisal or offer.</p>
+        </form>
+
+        <article class="estimate-card" aria-live="polite">
+          <div class="estimate-topline">
+            <span class="eyebrow">ESTIMATED MARKET VALUE</span>
+            <span class="live-indicator"><span></span> INSTANT ESTIMATE</span>
+          </div>
+          <p class="vehicle-label" id="result-vehicle">1990 Mercedes-Benz 300E</p>
+          <p class="estimate-value" id="estimate-value">$24,800</p>
+          <div class="estimate-range">
+            <span>INDICATIVE RANGE</span>
+            <strong id="estimate-range">$21,800 – $27,800</strong>
+          </div>
+          <div class="confidence-row">
+            <span>ESTIMATE CONFIDENCE</span>
+            <strong id="confidence-label">Moderate</strong>
+          </div>
+          <div class="confidence-track" aria-hidden="true"><span id="confidence-bar"></span></div>
+          <div class="estimate-disclaimer">
+            <span class="disclaimer-icon" aria-hidden="true">i</span>
+            <p>Prototype estimate based on illustrative reference values. Actual sale prices vary by provenance, location, and buyer demand.</p>
+          </div>
+          <div class="car-illustration" aria-hidden="true">
+            <svg viewBox="0 0 560 118" role="img" aria-label="Blueprint-style illustrative side profile, not a factory blueprint">
+              <defs>
+                <pattern id="blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="#d8dfce" stroke-opacity=".1" stroke-width=".5"/>
+                </pattern>
+              </defs>
+              <rect class="blueprint-field" width="560" height="118"/>
+              <text class="blueprint-label" x="12" y="12">SIDE ELEVATION / REFERENCE STUDY</text>
+              <ellipse class="car-shadow" cx="282" cy="104" rx="240" ry="5"/>
+              <g class="car-wheel" transform="translate(145 91)">
+                <circle class="wheel-tire" r="22"/>
+                <circle class="wheel-rim" r="16.5"/>
+                <circle class="wheel-hub" r="12"/>
+                <path class="wheel-spokes" d="M0-15v30M-15 0h30M-10-10l20 20M10-10-10 10"/>
+                <circle class="wheel-center" r="3.5"/>
+              </g>
+              <g class="car-wheel" transform="translate(440 91)">
+                <circle class="wheel-tire" r="22"/>
+                <circle class="wheel-rim" r="16.5"/>
+                <circle class="wheel-hub" r="12"/>
+                <path class="wheel-spokes" d="M0-15v30M-15 0h30M-10-10l20 20M10-10-10 10"/>
+                <circle class="wheel-center" r="3.5"/>
+              </g>
+              <path class="car-body" d="M45 94 49 84c3-7 10-11 22-14l60-13 47-5 42-32c8-6 17-9 28-9h81c13 0 22 5 31 15l28 30 55 8c24 4 41 12 49 24l5 8-1 5h-27c-1-16-13-28-29-28s-28 12-29 28H174c-1-16-13-28-29-28s-28 12-29 28H46z"/>
+              <path class="car-glass" d="m187 54 39-30c6-5 13-7 22-7h34v37zM290 17h36c11 0 18 4 25 12l20 25h-81z"/>
+              <path class="car-chrome" d="m185 55 38-31c7-6 15-9 25-9h79c14 0 24 5 33 16l22 25M49 85l11-1m424-4 17 3"/>
+              <path class="car-trim" d="M62 75c54-8 91-11 125-11h190c49 0 91 4 123 12M291 17v43M302 56v33"/>
+              <path class="car-detail" d="M269 70h10m-10 3h7m184-9 18 2"/>
+              <path class="car-light" d="m54 79 10-3 1 9H53zm444 1 13 2 6 7h-22z"/>
+              <path class="car-grille" d="M507 81h5m-5 3h6m-5 3h6"/>
+            </svg>
+          </div>
+          <div class="estimate-card-footer">
+            <span>VINTAGEVAULT MODEL <b>0.1</b></span>
+            <span>ILLUSTRATIVE DRAWING · NOT OEM</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="market-section" id="market">
+        <div class="market-heading">
+          <div>
+            <p class="eyebrow">THE BIGGER PICTURE</p>
+            <h2>A market with a pulse.</h2>
+          </div>
+          <div class="market-context">
+            <span class="market-dot"></span>
+            <span>ILLUSTRATIVE MARKET DATA</span>
+          </div>
+        </div>
+        <div class="market-grid">
+          <article class="trend-card">
+            <div class="trend-card-head">
+              <div>
+                <p class="card-kicker">12-MONTH VALUE TREND</p>
+                <h3 id="trend-model">Mercedes-Benz 300E</h3>
+              </div>
+              <span class="trend-change" id="trend-change">+4.2%</span>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-y-labels" aria-hidden="true"><span id="chart-high">$28k</span><span id="chart-mid">$24k</span><span id="chart-low">$20k</span></div>
+              <svg class="trend-chart" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="Illustrative market trend over the last 12 months">
+                <defs>
+                  <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#b7794b" stop-opacity=".22"/>
+                    <stop offset="100%" stop-color="#b7794b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path id="chart-area" class="chart-area" d=""></path>
+                <path id="chart-line" class="chart-line" d=""></path>
+                <circle id="chart-point" class="chart-point" cx="0" cy="0" r="4"></circle>
+              </svg>
+            </div>
+            <div class="chart-x-labels" aria-hidden="true"><span>12 MONTHS AGO</span><span>6 MONTHS AGO</span><span>NOW</span></div>
+            <p class="chart-note">Illustrative trend only — no live auction feed connected.</p>
+          </article>
+          <aside class="market-aside">
+            <article class="market-stat">
+              <span class="stat-icon" aria-hidden="true">↗</span>
+              <p class="card-kicker">ESTIMATE MOVERS</p>
+              <p class="stat-copy">The details that matter most for this estimate.</p>
+              <div class="factor-row"><span>Condition</span><span id="factor-condition">High impact</span><i class="impact high"></i></div>
+              <div class="factor-row"><span>Mileage</span><span id="factor-mileage">Medium impact</span><i class="impact medium"></i></div>
+              <div class="factor-row"><span>Originality</span><span id="factor-originality">High impact</span><i class="impact high"></i></div>
+            </article>
+            <article class="market-stat market-tip">
+              <span class="tip-mark" aria-hidden="true">“</span>
+              <p class="card-kicker">A NOTE ON VALUE</p>
+              <p class="tip-copy">A well-documented history can make the difference between a good car and a great one.</p>
+              <span class="tip-source">THE VINTAGEVAULT FIELD GUIDE</span>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="model-note" id="about">
+        <div class="model-note-mark">VV<span> / </span>01</div>
+        <div>
+          <p class="eyebrow">A TRANSPARENT FIRST STEP</p>
+          <p class="model-note-copy">This prototype uses an explainable pricing formula and illustrative vehicle reference values to demonstrate the experience. It is not a trained machine-learning model and does not use real-time auction data. A production valuation would need verified sales records, careful model-specific features, and ongoing validation.</p>
+        </div>
+        <a href="#valuation" class="back-to-top">BACK TO VALUATION ↑</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#" aria-label="VintageVault home">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VINTAGE<span class="brand-light">VAULT</span></span>
+      </a>
+      <span>MADE FOR THE LOVE OF THE DRIVE.</span>
+      <span>© 2026 VINTAGEVAULT · EARLY PROTOTYPE</span>
+    </footer>
+  </body>
+</html>
